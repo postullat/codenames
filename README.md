@@ -32,7 +32,7 @@ Needs Node.js 20.9 or newer.
 ```bash
 npm ci
 npm run build
-pm2 start npm --name codenames -- start -- -H 127.0.0.1 -p 3000
+pm2 start npm --name codenames -- start
 ```
 
 Run **one** process only (no pm2 cluster mode): games live in its memory. They are also
@@ -40,7 +40,7 @@ saved to `data/rooms.json`, so a restart does not lose them.
 
 ```nginx
 location / {
-    proxy_pass http://127.0.0.1:3000;
+    proxy_pass http://127.0.0.1:3030;
     proxy_set_header Host $host;
 }
 ```
