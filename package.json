@@ -1,0 +1,35 @@
+{
+  "name": "codenames",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "browserslist": [
+    "chrome >= 56",
+    "safari >= 13",
+    "ios_saf >= 13",
+    "firefox >= 78"
+  ],
+  "dependencies": {
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

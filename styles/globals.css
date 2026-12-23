@@ -1,0 +1,297 @@
+/*
+ * The TV page has to work in old Samsung browsers (Chromium 56+), so avoid
+ * CSS grid, flex `gap`, `clamp()`, `aspect-ratio`, `inset` and `:focus-visible`.
+ */
+:root {
+  --red: #b8433d;
+  --blue: #3365ac;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #14171f;
+  color: #f4f1ea;
+  font-family: 'SamsungOne', 'Helvetica Neue', Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.bg-red { background: var(--red); color: #fff; }
+.bg-blue { background: var(--blue); color: #fff; }
+.bg-neutral { background: #b9a888; color: #2b2418; }
+.bg-assassin { background: #000; color: #fff; }
+.text-red { color: #ff7a72; }
+.text-blue { color: #78adff; }
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 24px;
+  font-size: 28px;
+  text-align: center;
+}
+
+/* ---------- TV ---------- */
+
+.tv {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 2vh 2vw;
+  overflow: hidden;
+}
+
+.header,
+.footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19vw;
+  padding: 1vh 1.5vw;
+  border-radius: 1vw;
+  font-size: 2vw;
+  text-align: center;
+}
+
+.score b {
+  margin: 0 0.8vw;
+  font-size: 3vw;
+}
+
+.status {
+  font-size: 3.2vw;
+  font-weight: bold;
+}
+
+.board {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  margin: 1.5vh -0.5vw;
+}
+
+.board-row {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.card {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0.5vw;
+  padding: 0;
+  border-radius: 0.8vw;
+  background: #f1e8d3;
+  color: #1f1b14;
+  font-size: 2.3vw;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card-long {
+  font-size: 1.8vw;
+}
+
+/* Declared after .card so that an opened card takes its team's color. */
+.card.bg-red { background: var(--red); color: #fff; }
+.card.bg-blue { background: var(--blue); color: #fff; }
+.card.bg-neutral { background: #8d7f66; color: #2b2418; }
+.card.bg-assassin { background: #000; color: #fff; }
+
+.card-missed {
+  opacity: 0.45;
+}
+
+.card:focus,
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.5vw #ffd23f;
+}
+
+.button {
+  width: 30vw;
+  padding: 1.4vh 0;
+  border-radius: 0.8vw;
+  background: #333a4a;
+  color: #fff;
+  font-size: 1.9vw;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #14171f;
+}
+
+.overlay h1 {
+  margin: 0;
+  font-size: 3.4vw;
+}
+
+.overlay-hint {
+  margin: 1vh 0 2.5vh;
+  font-size: 1.8vw;
+}
+
+.qr-row {
+  display: flex;
+  margin-bottom: 3vh;
+}
+
+.qr-box {
+  width: 32vw;
+  margin: 0 1.5vw;
+  padding: 2vh 1vw;
+  border-radius: 1vw;
+  text-align: center;
+}
+
+.qr-box img,
+.qr-empty {
+  display: block;
+  width: 40vh;
+  height: 40vh;
+  margin: 1.5vh auto;
+}
+
+.qr-title {
+  font-size: 2.2vw;
+  font-weight: bold;
+}
+
+.qr-link {
+  font-size: 1.2vw;
+  word-break: break-all;
+}
+
+.qr-status {
+  margin-top: 1vh;
+  font-size: 1.7vw;
+}
+
+/* ---------- Captain's phone ---------- */
+
+.captain {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.captain-header {
+  flex: none;
+  padding: 12px 16px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.captain-header strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+}
+
+.key-grid {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-height: 0;
+  padding: 4px;
+}
+
+.key-cell {
+  width: 20%;
+  height: 20%;
+  padding: 2px;
+}
+
+.key-cell > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: 6px;
+  font-size: 11px;
+  font-size: calc(6px + 1.35vw);
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.key-cell .bg-assassin {
+  border: 2px solid #fff;
+}
+
+.key-revealed {
+  opacity: 0.3;
+}
+
+.key-revealed > div {
+  text-decoration: line-through;
+}
+
+.captain-footer {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  padding: 10px 16px 14px;
+  font-size: 14px;
+}
+
+/* ---------- Sound preview ---------- */
+
+.sounds {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  font-size: 20px;
+}
+
+.sounds h2 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+}
+
+.sounds button {
+  margin: 0 12px 12px 0;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #333a4a;
+  color: #fff;
+}
+
+.sounds .sound-chosen {
+  background: #3f7a4d;
+}
+
+.sounds button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px #ffd23f;
+}
